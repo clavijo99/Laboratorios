@@ -1,0 +1,36 @@
+version: '3'
+
+services:
+
+  kali:
+
+    build: ./kali
+
+    container_name: kali_attacker
+
+    tty: true
+
+    networks:
+      labnet:
+        ipv4_address: 172.18.0.10
+
+  victim:
+
+    build: ./victim
+
+    container_name: ubuntu_victim
+
+    networks:
+      labnet:
+        ipv4_address: 172.18.0.20
+
+networks:
+
+  labnet:
+
+    driver: bridge
+
+    ipam:
+
+      config:
+        - subnet: 172.18.0.0/16
