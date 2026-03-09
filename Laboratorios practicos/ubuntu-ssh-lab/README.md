@@ -45,6 +45,25 @@ Si encuentras un servicio de acceso remoto:
 - Intenta conectarte.
 - Prueba credenciales conocidas.
 
+Si no conoces la contrasena, realiza un ataque de diccionario con Hydra (solo en este entorno de laboratorio).
+
+Nota: en este laboratorio el usuario objetivo es `student` (definido en `victim/Dockerfile`).
+En un escenario real, si no conoces el usuario, primero debes obtener candidatos (OSINT, nombres comunes, correos, etc.) y probarlos con una lista de usuarios.
+
+Comando sugerido con usuario conocido (`student`):
+
+```bash
+hydra -l student -P /usr/share/wordlists/rockyou.txt ssh://<IP_VICTIMA>
+```
+
+Ejemplo cuando el usuario no es conocido:
+
+```bash
+hydra -L users.txt -P /usr/share/wordlists/rockyou.txt ssh://<IP_VICTIMA>
+```
+
+Cuando Hydra encuentre la clave, prueba el acceso SSH con la contrasena obtenida.
+
 Comando sugerido para SSH:
 
 ```bash
@@ -74,7 +93,8 @@ ls -la /home/student
 1. Cual es la IP de la maquina victima?
 2. Que puerto esta abierto?
 3. Que servicio corre en ese puerto?
-4. Que usuario obtuviste al conectarte?
+4. Cual fue la contrasena encontrada con Hydra?
+5. Que usuario obtuviste al conectarte?
 
 ## Objetivos de aprendizaje
 - Descubrimiento de red.
